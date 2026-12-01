@@ -1,0 +1,35 @@
+{
+  "_comment": "rb flow, ATP 500 layout (50-slide Terra Wortmann Open 2026 report used as template). Empty values come from the JSON: event name (tournament name without 'ATP - ' and the city in brackets), city, host market; month = month of the busiest broadcast day. social_file: optional Hookit export (.xlsx); a sponsor's social value = its Hookit AAV, total = JSON sponsor value + AAV. social_aliases: {\"<Hookit name>\": \"<JSON sponsor name>\"} for names that differ. press_file / tvnews_file: optional raw Online Press (Muck Rack Articles sheet) and TV News exports (.xlsx); for this layout they replace the JSON press and TV-news figures, and a medium with no file is left out.",
+  "event_name": "",
+  "short_name": "",
+  "city": "",
+  "venue_name": "",
+  "host_market": "",
+  "year": "2026",
+  "month": "",
+  "currency_symbol": "$",
+  "template_event_name": "Terra Wortmann Open",
+  "template_month": "June 2026",
+  "template_report_date": "17 November 2026",
+  "report_date": "",
+  "exclude_zero_exposure": true,
+  "previous_data": null,
+  "previous_totals": {},
+  "previous_source": "GSIQ MEASUREMENT",
+  "social_file": null,
+  "social_aliases": {},
+  "press_file": null,
+  "tvnews_file": null,
+  "platform_networks": [
+    "Tennis TV",
+    "Watch & Bet"
+  ],
+  "domestic_networks": [],
+  "short_names": {
+    "United States": "US",
+    "United Kingdom": "UK"
+  },
+  "contact": [],
+  "images_dir": null,
+  "general_images": {}
+}

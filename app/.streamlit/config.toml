@@ -1,0 +1,14 @@
+[server]
+maxUploadSize = 1024        # MB: the Premier Padel template alone is ~66 MB, plus photo zips
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#68003B"
+textColor = "#2A2E4B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEEEF1"
+font = "sans serif"

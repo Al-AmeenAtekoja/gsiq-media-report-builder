@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Evaluation Report</title>
+<style>
+:root{
+  --dk:#2A2E4B; --ink2:#5B5F78; --muted:#8A8DA0; --bg:#EEEEF1; --card:#FFFFFF; --line:#E1E2E8;
+  --a1:#ED1C24; --a2:#AAABB7; --a3:#001ED4; --a4:#CDABDF; --a5:#822CB0; --a6:#171676;
+  --a1-soft:#FBD2D3; --a3-soft:#CCD2F6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,"Segoe UI",Arial,sans-serif;color:var(--dk);background:var(--bg);font-size:14px;line-height:1.45}
+header.hero{display:grid;grid-template-columns:1fr 1fr;min-height:220px}
+.hero .l{background:#fff;padding:36px 40px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .r{background:var(--a1);color:#fff;padding:36px 40px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{margin:0;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.5px}
+.hero .kick{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.hero .r .kick{color:#fff;opacity:.9}
+.hero .r p{margin:0;font-size:15px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--dk);display:flex;gap:2px;padding:0 24px;overflow-x:auto}
+nav.tabs a{color:#fff;text-decoration:none;padding:12px 16px;font-weight:600;font-size:13px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent}
+nav.tabs a:hover,nav.tabs a.on{border-bottom-color:var(--a1)}
+main{max-width:1320px;margin:0 auto;padding:24px}
+section{margin-bottom:36px;scroll-margin-top:56px}
+h2{font-size:26px;margin:8px 0 4px;font-weight:800}
+.sub{color:var(--ink2);margin:0 0 16px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:var(--a1);color:#fff;border-radius:4px;overflow:hidden}
+.kpi{padding:18px 18px 16px;border-right:1px solid rgba(255,255,255,.25)}
+.kpi:last-child{border-right:0}
+.kpi .v{font-size:28px;font-weight:800;line-height:1.1}
+.kpi .k{font-size:12.5px;font-weight:600;opacity:.95}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g32{grid-template-columns:2fr 1fr}.g23{grid-template-columns:1fr 2fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 16px 16px;min-width:0}
+.card h3{margin:0 -16px 14px;padding:10px 16px;background:var(--a1);color:#fff;font-size:13px;letter-spacing:.5px;text-transform:uppercase;text-align:center;font-weight:700}
+.card.alt h3{background:var(--a3)}
+.card p.note{color:var(--muted);font-size:11.5px;margin:8px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:16px}
+.filters label{display:flex;flex-direction:column;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--ink2);gap:4px}
+.filters select,.filters input{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #C9CAD3;border-radius:3px;min-width:150px;color:var(--dk);background:#fff}
+.btn{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:8px 14px;border:0;border-radius:3px;background:var(--dk);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--dk);border:1px solid #C9CAD3}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.mini div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.mini b{display:block;font-size:22px;font-weight:800}
+.mini span{font-size:12px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--a2);color:#fff;text-align:left;padding:8px 10px;font-weight:700;cursor:pointer;user-select:none;white-space:nowrap}
+th.num,td.num{text-align:right}
+th[aria-sort=ascending]::after{content:" ▲";font-size:9px}
+th[aria-sort=descending]::after{content:" ▼";font-size:9px}
+td{padding:7px 10px;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:#F6F6F8}
+tbody tr:hover{background:#ECEEFB}
+tfoot td{font-weight:800;border-top:2px solid var(--a2)}
+.scroll{max-height:440px;overflow:auto}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:inherit}
+.tip{position:fixed;pointer-events:none;background:var(--dk);color:#fff;padding:7px 10px;border-radius:4px;font-size:12px;line-height:1.35;z-index:50;opacity:0;transition:opacity .08s;max-width:280px}
+.tip b{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.pills{display:grid;gap:8px}
+.pill{display:grid;grid-template-columns:1fr auto;border-radius:22px;overflow:hidden;font-weight:700}
+.pill span:first-child{background:var(--a1);color:#fff;padding:8px 14px}
+.pill span:last-child{background:var(--a3);color:#fff;padding:8px 16px;min-width:110px;text-align:center;border-radius:22px}
+.partner-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.partner-head select{font:inherit;font-size:15px;font-weight:700;padding:8px 10px;border:1px solid #C9CAD3;border-radius:3px;color:var(--dk)}
+.commentary{font-size:13.5px;color:var(--dk)}
+.flag{background:#FFF4D6;border:1px solid #F0D58A;border-radius:4px;padding:8px 10px;font-size:12px;margin-top:10px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:8px;font-size:12px;color:var(--ink2)}
+a{color:var(--a3)}
+footer{color:var(--muted);font-size:11.5px;padding:18px 24px 40px;max-width:1320px;margin:0 auto}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.g3,.g32,.g23{grid-template-columns:1fr}.mini{grid-template-columns:repeat(2,1fr)}header.hero{grid-template-columns:1fr}}
+@media print{nav.tabs,.filters,.pager{display:none}.card{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="l"><div class="kick">GSIQ · Media Evaluation Report</div><h1 id="heroTitle"></h1></div>
+  <div class="r"><div class="kick">Event</div><p id="eventLine"></p></div>
+</header>
+<nav class="tabs" aria-label="Report sections">
+  <a href="#summary">Executive Summary</a><a href="#broadcast">Broadcast</a><a href="#secondary">Secondary Media</a><a href="#partners">Partners</a><a href="#appendix">Appendix</a>
+</nav>
+<main>
+  <section id="summary">
+    <p class="sub">1 · Executive Summary</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card alt"><h3>Audience by tournament day</h3><div class="chart" id="cDayX"></div></div>
+      <div class="card alt" id="eventsCard"><h3>Audience per event (season)</h3><div class="chart" id="cEvents"></div><p class="note">Season comparison from the workbook's event summary sheet.</p></div>
+      <div class="card alt"><h3>Top 5 partners by value</h3><div class="chart" id="cTop5"></div></div>
+    </div>
+  </section>
+
+  <section id="broadcast">
+    <p class="sub">2 · Broadcast Analysis</p>
+    <h2>Broadcast reach & performance</h2>
+    <div class="filters" id="filters">
+      <label>Market<select id="fMarket"></select></label>
+      <label>Broadcaster<select id="fNetwork"></select></label>
+      <label>Day<select id="fRound"></select></label>
+      <label>Platform<select id="fMedia"></select></label>
+      <label>Programme type<select id="fType"></select></label>
+      <button class="btn ghost" id="fReset" type="button">Reset</button>
+    </div>
+    <div class="mini" id="bKpis"></div>
+    <div class="grid g2">
+      <div class="card"><h3>Broadcast audience by date</h3><div class="chart" id="cDate"></div></div>
+      <div class="card"><h3>Audience & viewer hours by day</h3><div class="chart" id="cDay"></div><div class="legend" id="lDay"></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <div class="card"><h3>Audience share by programme type</h3><div class="chart" id="cType"></div><div class="legend" id="lType"></div></div>
+      <div class="card"><h3>Audience share by platform</h3><div class="chart" id="cMedia"></div><div class="legend" id="lMedia"></div></div>
+      <div class="card"><h3>Coverage hours by programme type</h3><div class="chart" id="cTypeH"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Broadcast markets</h3><div class="scroll"><table id="tMarket"></table></div></div>
+      <div class="card"><h3>Broadcasters</h3><div class="scroll"><table id="tNetwork"></table></div></div>
+    </div>
+  </section>
+
+  <section id="secondary">
+    <p class="sub">3 · Secondary Media</p>
+    <h2>TV news & online press</h2>
+    <div class="mini" id="sKpis"></div>
+    <div class="grid g2">
+      <div class="card"><h3>TV news items by date</h3><div class="chart" id="cTvDate"></div></div>
+      <div class="card"><h3>TV news audience by country</h3><div class="chart" id="cTvCountry"></div></div>
+      <div class="card"><h3>Online press articles by date</h3><div class="chart" id="cPrDate"></div></div>
+      <div class="card"><h3>Online press articles by country (top 10)</h3><div class="chart" id="cPrCountry"></div><p class="note">Excludes articles tagged Global.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Online press article explorer</h3>
+      <div class="filters" style="border:0;padding:0 0 10px;margin:0">
+        <label>Search headline / publication<input id="pSearch" type="search" placeholder="e.g. Rahm, Golf Digest"></label>
+        <label>Country<select id="pCountry"></select></label>
+        <label>Date<select id="pDate"></select></label>
+      </div>
+      <div class="scroll"><table id="tPress"></table></div>
+      <div class="pager"><span id="pInfo"></span><button class="btn ghost" id="pPrev" type="button">Prev</button><button class="btn ghost" id="pNext" type="button">Next</button></div>
+    </div>
+  </section>
+
+  <section id="partners">
+    <p class="sub">4 · Partner Analysis</p>
+    <h2>Partner value</h2>
+    <div class="grid g32">
+      <div class="card"><h3>Total sponsor value by partner</h3><div class="chart" id="cPartners"></div><div class="legend" id="lPartners"></div></div>
+      <div class="card"><h3>Partner leaderboard</h3><div class="scroll"><table id="tPartners"></table></div></div>
+    </div>
+    <div class="card" style="margin-top:16px;padding-top:16px">
+      <div class="partner-head"><label for="pSel" style="font-weight:700">Partner:</label><select id="pSel"></select></div>
+      <div class="grid g3">
+        <div><div class="pills" id="pPills"></div><div class="commentary" id="pText"></div></div>
+        <div class="card" style="border:0;padding:0"><h3>Sponsor value by media type</h3><div class="chart" id="cPMedia"></div><div class="legend" id="lPMedia"></div></div>
+        <div class="card" style="border:0;padding:0"><h3 id="hPMarket">Online press value by market</h3><div class="chart" id="cPMarket"></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card alt" style="border:0;padding:0"><h3>Broadcast value by asset</h3><table id="tPAssets"></table></div>
+        <div class="card alt" style="border:0;padding:0"><h3>Top asset placements</h3><table id="tPTop"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="appendix">
+    <p class="sub">A · Appendix</p>
+    <h2>Methodology & data notes</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Audience by data source</h3><div class="chart" id="cSource"></div></div>
+      <div class="card"><h3>Notes</h3><div id="notes" class="commentary"></div></div>
+    </div>
+  </section>
+</main>
+<footer id="foot"></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

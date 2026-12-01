@@ -1,0 +1,22 @@
+{
+  "_comment": "rb flow, E1 Series layout (38-slide Luanda 2026 v2 report used as template). Empty values are read from the JSON (event name, city) or worked out (race dates = peak broadcast day and the day before).",
+  "event_name": "",
+  "city": "",
+  "year": "2026",
+  "currency_symbol": "$",
+  "dates": "",
+  "event_dates": [],
+  "template_event_name": "Luanda",
+  "template_year": "2026",
+  "template_report_date": "24 November 2026",
+  "report_date": "",
+  "exclude_zero_exposure": true,
+  "value_excluded_assets": ["Postcard View", "Verbal Mention"],
+  "season_averages": {},
+  "partner_values_min": 100,
+  "core_days": 9,
+  "channel_type_names": {"Digital Streaming (OTT)": "Digital", "FTA": "Free-to-Air"},
+  "contact": [],
+  "images_dir": null,
+  "general_images": {}
+}

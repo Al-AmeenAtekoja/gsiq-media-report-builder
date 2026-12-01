@@ -1,0 +1,32 @@
+{
+  "event_name": "Milano P1",
+  "report_title": "Qatar Airways Premier Padel Tour 2026",
+  "event_tag": "QATAR AIRWAYS PREMIER PADEL TOUR – MILANO P1",
+  "venue": "Milan, Italy",
+  "dates": "12th October – 18th October",
+  "currency_symbol": "$",
+  "report_subtitle": "MEDIA RESEARCH & SPONSORSHIP VALUATION REPORT",
+  "partner_slide_min_value": 0,
+  "template_event_tags": [
+    "QATAR AIRWAYS PREMIER PADEL TOUR – GERMANY P2",
+    "QATAR AIRWAYS PREMIER PADEL TOUR – GERMANY P2",
+    "Germany P2"
+  ],
+  "sponsor_names": {
+    "AUDEMARS PIGUET": "Audemars Piguet",
+    "betsson.sport": "Betsson Sport"
+  },
+  "short_names": {
+    "Oysho Milano P1 Premier Padel": "Oysho Milano P1",
+    "International Padel Federation": "FIP",
+    "Ministro per lo Sport e I Giovani": "Ministro per lo Sport"
+  },
+  "year": "2026",
+  "tour_name": "Qatar Airways Premier Padel Tour",
+  "images_dir": null,
+  "general_images": {
+    "title": "Milano P1 - Net.jpg",
+    "broadcast_markets": "Qatar Airways Premier Padel Tour - End Wall.jpg",
+    "broadcasters": "Qatar Airways - Virtual Net.jpg"
+  }
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "name": "E1 Series (Luanda 2026)",
+    "file": "E1 Series (Luanda 2026).pptx",
+    "flow": "rb",
+    "layout": "e1",
+    "template_event_name": "Luanda"
+  },
+  {
+    "name": "EFL Media Report",
+    "file": "EFL Media Report.pptx",
+    "flow": "audit",
+    "layout": "gsiq"
+  },
+  {
+    "name": "F1 Abu Dhabi GP Media Report",
+    "file": "F1 Abu Dhabi GP Media Report.pptx",
+    "flow": "audit",
+    "layout": "gsiq"
+  },
+  {
+    "name": "GSIQ Media Report",
+    "file": "GSIQ Media Report.pptx",
+    "flow": "audit",
+    "layout": "gsiq"
+  },
+  {
+    "name": "Premier Padel Tour (Germany P2)",
+    "file": "Premier Padel Tour (Germany P2).pptx",
+    "flow": "rb",
+    "template_event_name": "Germany P2",
+    "layout": "padel"
+  },
+  {
+    "name": "ATP 500 (Terra Wortmann Open 2026)",
+    "file": "ATP 500 (Terra Wortmann Open 2026).pptx",
+    "flow": "rb",
+    "layout": "atp",
+    "template_event_name": "Terra Wortmann Open"
+  }
+]

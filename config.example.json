@@ -1,0 +1,23 @@
+﻿{
+  "event_name": "LIV Golf Virginia",
+  "report_title": "LIV Golf Virginia 2026",
+  "venue": "Trump National Golf Club Washington DC",
+  "dates": "7–10 May 2026",
+  "host_market": "United States",
+  "currency_symbol": "$",
+  "report_subtitle": "MEDIA EVALUATION REPORT",
+  "contact": ["GSIQ Media Analytics", "Media Evaluation Report", "GSIQ.com"],
+  "sponsor_tabs": null,
+  "sponsor_names": {
+    "mlgv": "Maaden LIV Golf Virginia",
+    "daou": "DAOU Vineyards",
+    "nobull": "NOBULL",
+    "ARAMCO": "Aramco",
+    "tngcw": "Trump National Golf Club Washington DC",
+    "wdc": "Washington DC"
+  },
+  "short_names": {
+    "Maaden LIV Golf Virginia": "MLGV",
+    "Trump National Golf Club Washington DC": "TNGC DC"
+  }
+}
