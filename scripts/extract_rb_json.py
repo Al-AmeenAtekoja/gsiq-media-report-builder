@@ -58,11 +58,15 @@ def by_value(rows, key="value"):
 
 
 # ---------------- media tables
+# "All Assets" is a total row some exports put among the asset types: never report it as an asset.
+not_total_asset = lambda r: str(r.get("k", "")).strip().lower() != "all assets"
 TABLES = {}
 for tab in J["MediaTabs"]:
     for tb in tab["Tables"]:
         if tb.get("Rows"):
             TABLES[tb["Id"]] = table(tb, date=tb["Id"].endswith("-by-day"))
+            if tb["Id"].endswith("-by-asset"):
+                TABLES[tb["Id"]]["rows"] = [r for r in TABLES[tb["Id"]]["rows"] if not_total_asset(r)]
 media_present = sorted({tid.rsplit("-by-", 1)[0] for tid in TABLES})
 
 ms = J["MediaSummary"]["MediaSources"]
@@ -126,7 +130,7 @@ for st in J["SponsorTabs"]:
                       "ave": bco.get("ave", 0), "value": bco.get("value", 0), "siq": bco.get("siq", 0),
                       "aud": bco.get("aud", 0), "programmes": bco.get("n", 0)},
         "siq": (sum(r.get("siq", 0) * r.get("value", 0) for r in msrc.values()) / total_value) if total_value else 0,
-        "assets": by_value(table(st.get("Assets"))["rows"]),
+        "assets": by_value([r for r in table(st.get("Assets"))["rows"] if not_total_asset(r)]),
         "regions": by_value(table(st.get("ContinentsBroadcast"))["rows"]),
         "countries": by_value(table(st.get("CountriesAllMedia"))["rows"])[:15],
         "broadcast_countries": by_value(table(st.get("CountriesBroadcast"))["rows"])[:15],

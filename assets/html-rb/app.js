@@ -147,8 +147,10 @@
   const hrs = (secs) => hms(secs / 3600);
   const mmss = (secs) => { const s = Math.round(secs); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
   const dl = (iso) => dLab(iso);
-  const MEDIA = ["Broadcast", "Social Video", "Social Media", "Online Press"];
-  const MCOL = [C.a1, C.a3, C.a2, C.a4];
+  const MEDIA = ["Broadcast", "Social Media", "Online Press"];          // Social Media = social media + social video
+  const MKEYS = { "Broadcast": ["Broadcast"], "Social Media": ["Social Media", "Social Video"], "Online Press": ["Online Press"] };
+  const mval = (obj, m, f) => MKEYS[m].reduce((s, k) => s + (f ? ((obj[k] || {}).value || 0) : (obj[k] || 0)), 0);
+  const MCOL = [C.a1, C.a2, C.a4];
 
   // ---------- header
   document.title = `${E.name} · ${E.title} · Media Report`;
@@ -167,7 +169,7 @@
     [n0(K.social_posts), "Social posts"], [fm(K.video_views, 1), "Social video views"], [n0(K.articles), "Online articles"],
     [usd(K.sponsor_value, 1), `Total sponsor value (${SP.length} brands)`]])
     .map(([v, k]) => `<div class="kpi"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
-  donut($("cMediaVal"), MEDIA, MEDIA.map((m) => K.value_by_media[m] || 0), MCOL, $("lMediaVal"), { fmt: usd, center: usd(K.sponsor_value, 1), centerSub: "sponsor value" });
+  donut($("cMediaVal"), MEDIA, MEDIA.map((m) => mval(K.value_by_media, m)), MCOL, $("lMediaVal"), { fmt: usd, center: usd(K.sponsor_value, 1), centerSub: "sponsor value" });
   hbars($("cTop10"), SP.slice(0, 10).map((x) => x.name), SP.slice(0, 10).map((x) => x.total_value), { fmt: (v) => usd(v), w: 520, lw: 170,
     onClick: (i) => { $("pSel").value = i; renderPartner(); $("partners").scrollIntoView({ behavior: "smooth" }); }, extra: () => "<i>Click for partner detail</i>" });
   const ta = rows("broadcast-by-asset").slice().sort((a, b) => b.value - a.value).slice(0, 10);
@@ -216,8 +218,7 @@
     const sd = SOC.by_day;
     line($("cSDay"), sd.map((r) => r.k), sd.map((r) => r.static + r.video), { catFmt: dl, unit: "posts", color: C.a1 });
     const sp = SOC.by_platform;
-    hbars($("cSPlat"), sp.map((r) => r.k), sp.map((r) => r.static + r.video), { color: C.a1, lw: 110, w: 520,
-      extra: (i) => `${n0(sp[i].static)} static · ${n0(sp[i].video)} video` });
+    hbars($("cSPlat"), sp.map((r) => r.k), sp.map((r) => r.static + r.video), { color: C.a1, lw: 110, w: 520 });
   }
   const pd = rows("online-press-by-day").slice().sort((a, b) => a.k.localeCompare(b.k));
   line($("cPDay"), pd.map((r) => r.k), pd.map((r) => r.n), { catFmt: dl, unit: "articles", color: C.a3 });
@@ -269,7 +270,7 @@
       ["Exposure P/H", mmss(b.exposure_per_hr_secs)], ["SIQ+", x.siq ? x.siq.toFixed(2) : "–"]]
       .concat(HK ? [["Social Value (Hookit)", x.hookit_name ? usd(x.social_value) : "N/A"], ["Broadcast + Social", usd(x.combined_value)]] : [])
       .map(([k, v]) => `<div class="pill"><span>${k}</span><span>${v}</span></div>`).join("");
-    const vals = MEDIA.map((m) => (x.by_media[m] || {}).value || 0);
+    const vals = MEDIA.map((m) => mval(x.by_media, m, true));
     donut($("cPMedia"), MEDIA, vals, MCOL, $("lPMedia"), { fmt: usd, center: usd(x.total_value, 1), centerSub: "sponsor value" });
     const a0 = x.assets[0], r0 = x.regions[0];
     $("pText").innerHTML = `<p>${esc(x.name)} generated <b>${usd(x.total_value)}</b> in sponsor value at the ${esc(E.name)} from ${hrs(b.exposure_secs)} of broadcast brand exposure.</p>` +

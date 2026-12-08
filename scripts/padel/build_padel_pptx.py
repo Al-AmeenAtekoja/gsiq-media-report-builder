@@ -375,20 +375,17 @@ bullets(sid(s, 13),
 
 # ================================================================ 14 SOCIAL
 s = S(14)
-set_text(sid(s, 27), f"{n0(K['social_posts'])} Total Posts: {n0(K['social_static_posts'])} Static & "
-                     f"{n0(K['social_video_posts'])} Videos")
+set_text(sid(s, 27), f"{n0(K['social_posts'])} Total Posts")     # social media + social video, one figure
 sd = SOC["by_day"]
-replace(sid(s, 13).chart, [dshort(r["k"]) for r in sd], [("Static", [r["static"] for r in sd]),
-                                                          ("Videos", [r["video"] for r in sd])])
-peak_labels(sid(s, 13).chart, [FMT_INT, FMT_INT])
-sp7 = SOC["by_platform"][:7]
-replace(sid(s, 17).chart, [r["k"] for r in sp7], [("Static", [r["static"] for r in sp7]), ("Video", [r["video"] for r in sp7])])
+replace(sid(s, 13).chart, [dshort(r["k"]) for r in sd], [("Posts", [r["static"] + r["video"] for r in sd])])
+peak_labels(sid(s, 13).chart, [FMT_INT])
+sp7 = sorted(SOC["by_platform"], key=lambda r: -(r["static"] + r["video"]))[:7]
+replace(sid(s, 17).chart, [r["k"] for r in sp7], [("Posts", [r["static"] + r["video"] for r in sp7])])
 pk = max(sd, key=lambda r: r["static"] + r["video"])
 top_pl = SOC["by_platform"][0]
 mw = EV["monitoring_window"]
 bullets(sid(s, 7),
-        f"There were {n0(K['social_posts'])} social media posts relating to {NAME}, with {pct(K['social_video_posts'], K['social_posts'], 0)} "
-        f"video content. {top_pl['k']} was the main driver of volume with {n0(top_pl['static'] + top_pl['video'])} posts "
+        f"There were {n0(K['social_posts'])} social media posts relating to {NAME}. {top_pl['k']} was the main driver of volume with {n0(top_pl['static'] + top_pl['video'])} posts "
         f"({pct(top_pl['static'] + top_pl['video'], K['social_posts'], 0)}).",
         f"Posting peaked on {dlong(pk['k'])} with {n0(pk['static'] + pk['video'])} posts. Social content generated "
         f"{m(K['social_engagement'])} engagements and {m(K['video_views'])} video views.")
@@ -416,7 +413,8 @@ empty_picture(sid(s, 16), "Add article screenshot")
 empty_picture(sid(s, 18), "Add article screenshot")
 
 # ================================================================ PARTNER SLIDES
-MEDIA = ["Broadcast", "Social Video", "Social Media", "Online Press"]
+MEDIA = ["Broadcast", "Social Media", "Online Press"]               # Social Media = social media + social video
+MEDIA_KEYS = {"Broadcast": ("Broadcast",), "Social Media": ("Social Media", "Social Video"), "Online Press": ("Online Press",)}
 for x, s in zip(big, partner_slides):
     swap_picture(s, sid(s, 6), logo_path(x), x["name"])
     b = x["broadcast"]
@@ -424,10 +422,10 @@ for x, s in zip(big, partner_slides):
     set_text(sid(s, 47), usd(x["total_value"]))
     set_text(sid(s, 48), hms(b["exposure_secs"]))
     set_text(sid(s, 8), mmss(b["exposure_per_hr_secs"]))
-    vals = [x["by_media"].get(k, {}).get("value", 0) for k in MEDIA]
+    vals = [sum(x["by_media"].get(k, {}).get("value", 0) for k in MEDIA_KEYS[mt]) for mt in MEDIA]
     dch = sid(s, 56).chart
     replace(dch, MEDIA, [("", vals)], FMT_PCT)
-    for i, c in enumerate((ACC1, ACC3, ACC2, ACC4)): point_color(dch, i, c)
+    for i, c in enumerate((ACC1, ACC2, ACC4)): point_color(dch, i, c)
     hide_small_labels(dch, vals, 0.04)
     # assets: BVATop row 3 + BVA1..BVA5
     asset_rows = [a for a in x["assets"] if a.get("value", 0) > 0][:6]
@@ -456,7 +454,7 @@ for x, s in zip(big, partner_slides):
         set_text(sid(s, lab_id), lab)
         photo_or_placeholder(s, sid(s, ph_id), f, f"Add {NAME} image: {lab}" if lab != "Add asset" else f"Add {NAME} image")
     # commentary
-    top_media = MEDIA[max(range(4), key=lambda i: vals[i])]
+    top_media = MEDIA[max(range(len(MEDIA)), key=lambda i: vals[i])]
     a0 = asset_rows[0] if asset_rows else None
     r0 = reg[0] if reg else None
     bullets(sid(s, 27),

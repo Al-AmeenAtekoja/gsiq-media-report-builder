@@ -269,8 +269,12 @@ res = ss.get("result")
 if res:
     st.header("3 · Download")
     if not res.ok:
-        st.error("The report could not be built.")
-        st.code("\n".join(res.log[-40:]))
+        err, tb = pl.root_error(res.log)
+        st.error(f"The report could not be built: {err}")
+        st.caption("The step that failed (send this when reporting the problem):")
+        st.code(tb)
+        with st.expander("Full log"):
+            st.code("\n".join(res.log[-300:]))
         st.stop()
     for w in res.warnings:
         st.warning(w)

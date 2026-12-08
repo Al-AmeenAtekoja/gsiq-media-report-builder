@@ -224,6 +224,18 @@ def _stream(cmd: list, log: list[str], on_line: Callable[[str], None] | None) ->
     return p.wait()
 
 
+def root_error(log: list[str]) -> tuple[str, str]:
+    """(error line, traceback) of the step that actually failed: the first traceback in the log. The run_report
+    traceback after it ("CalledProcessError ... returned non-zero exit status 1") only says that a step failed."""
+    starts = [i for i, l in enumerate(log) if l.startswith("Traceback (most recent call last)")]
+    if not starts:
+        return (log[-1] if log else "", "\n".join(log[-40:]))
+    end = starts[1] if len(starts) > 1 else len(log)
+    block = log[starts[0]:end]
+    err = next((l for l in reversed(block) if l and not l.startswith((" ", "\t")) and ":" in l), block[-1])
+    return err, "\n".join(block)
+
+
 def run(flow: str, data: Path, template: Path, cfg: dict, out_dir: Path, images_dir: Path | None = None,
         make_pdf: bool = True, on_line: Callable[[str], None] | None = None, layout: str | None = None) -> Result:
     out_dir.mkdir(parents=True, exist_ok=True)
