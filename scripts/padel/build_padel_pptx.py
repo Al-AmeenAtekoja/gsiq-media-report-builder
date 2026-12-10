@@ -271,9 +271,9 @@ replace(sid(s, 21).chart, [r["k"] for r in ta][::-1], [("", [r["value"] for r in
 by_exp = sorted(SP, key=lambda x: -x["broadcast"]["exposure_secs"])
 tot_exp = sum(x["broadcast"]["exposure_secs"] for x in SP) or 1
 n_named = 25
-cats = [short(x["name"]) for x in by_exp[:n_named]] + ["Other sponsors"]
+cats = [short(x["name"]) for x in by_exp[:n_named]] + (["Other sponsors"] if by_exp[n_named:] else [])
 vals = [x["broadcast"]["exposure_secs"] / tot_exp for x in by_exp[:n_named]] + \
-       [sum(x["broadcast"]["exposure_secs"] for x in by_exp[n_named:]) / tot_exp]
+       ([sum(x["broadcast"]["exposure_secs"] for x in by_exp[n_named:]) / tot_exp] if by_exp[n_named:] else [])
 replace(sid(s, 14).chart, cats, [("Series 1", vals)], FMT_PCT)
 hide_small_labels(sid(s, 14).chart, vals, 0.03)
 bd = sorted(rows("broadcast-by-day"), key=lambda r: r["k"])
@@ -289,8 +289,19 @@ for pic_id, cx, x in zip((6, 10, 18, 22, 24), (1.46, 2.53, 3.56, 4.59, 5.62), t5
     swap_picture(s, sid(s, pic_id), logo_path(x), short(x["name"]), box=(cx - 0.5, 5.62, 1.0, 0.62))
 mid, low = SP[5:19], SP[19:32]
 # horizontal bar charts draw the first category at the bottom, so feed them reversed
-replace(sid(s, 26).chart, [short(x["name"]) for x in mid][::-1], [("Series 1", [x["total_value"] for x in mid][::-1])], FMT_USD)
-replace(sid(s, 28).chart, [short(x["name"]) for x in low][::-1], [("Series 1", [x["total_value"] for x in low][::-1])], FMT_USD)
+# Events with fewer sponsors (e.g. FIP World Cup, 14): a bar chart with no sponsors is removed and the one beside it
+# takes its width (PowerPoint charts cannot be empty).
+mid_ch, low_ch = sid(s, 26), sid(s, 28)
+right_edge = low_ch.left + low_ch.width
+if low:
+    replace(low_ch.chart, [short(x["name"]) for x in low][::-1], [("Series 1", [x["total_value"] for x in low][::-1])], FMT_USD)
+else:
+    remove(low_ch)
+    mid_ch.width = right_edge - mid_ch.left
+if mid:
+    replace(mid_ch.chart, [short(x["name"]) for x in mid][::-1], [("Series 1", [x["total_value"] for x in mid][::-1])], FMT_USD)
+else:
+    remove(mid_ch)
 
 # ================================================================ 9 BROADCAST: MARKETS & CONTINENTS
 s = S(9)
